@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethan and his tuffness</title>
+    <style>
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ff0000; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff0000; }
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial Black', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            /* The shake effect */
+            animation: shake 0.2s infinite;
+        }
+
+        .container {
+            text-align: center;
+            border: 5px solid #ff0000;
+            padding: 20px;
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            filter: grayscale(100%) contrast(150%);
+            border: 4px solid #fff;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin: 10px 0;
+            animation: glow 0.5s ease-in-out infinite alternate;
+        }
+
+        .stats {
+            font-size: 2rem;
+            color: #ff0000;
+        }
+
+        .subtext {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Overlay to force audio interaction since browsers block auto-play */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startEdit()">
+        <h1>CLICK TO WITNESS ETHAN'S AURA</h1>
+    </div>
+
+    <div class="container">
+        <p class="subtext">"I'm actually him" - Ethan, probably</p>
+        
+        <img src="ethan img.png" alt="Ethan thinking he is tuff">
+        
+        <h1>999+ AURA</h1>
+        <p class="stats">WHATSAPP REPLY: 🥶 UNMATCHED</p>
+        <p class="subtext">POV: You just got ghosted by the Epsilon Admin</p>
+    </div>
+
+    <audio id="phonk-audio" src="ep.mp3" loop></audio>
+
+    <script>
+        function startEdit() {
+            document.getElementById('overlay').style.display = 'none';
+            const audio = document.getElementById('phonk-audio');
+            audio.play();
+        }
+    </script>
+</body>
+</html>
